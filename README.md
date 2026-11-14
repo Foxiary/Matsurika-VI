@@ -1,0 +1,23 @@
+# Matsurika-VI
+
+Bản Việt hoá cho **Matsurika no Kei -kEi- Tenmei Iniden** (Nintendo Switch, bản Nhật, title `0100EA001A626000`).
+
+Bản dịch nằm ở trang [Releases](../../releases): tải `Matsurika-VI-<phiên bản>.zip`, giải nén rồi làm theo `CAI-DAT.txt` trong gói.
+
+## Yêu cầu
+
+|  |  |
+| --- | --- |
+| Game | bản Nhật base (v0 / 1.0.0), đã cài sẵn |
+| Title ID | `0100EA001A626000` |
+| Đã chơi trên | Ryujinx. Chưa kiểm tra trên máy Switch. |
+
+Gói chỉ chứa các file game đã được bản dịch sửa (`exefs/main` và một số file trong `romfs`). Đây không phải bản sao của game: bạn cần tự có game.
+
+## Cài đặt nhanh
+
+**Ryujinx:** chép thư mục `Matsurika-VI` trong zip vào `mods/contents/0100ea001a626000/`. Phải có đủ cả `exefs` lẫn `romfs`.
+
+**Atmosphere:** chép `exefs` và `romfs` vào `sd:/atmosphere/contents/0100EA001A626000/`, không có tầng `Matsurika-VI`.
+
+Chi tiết nằm trong `CAI-DAT.txt`.
