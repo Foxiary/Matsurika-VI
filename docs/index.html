@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matsurika no Kei -kEi- Tenmeiin Iden Walkthrough</title>
+<meta name="description" content="Hướng dẫn đơn giản: chọn gì để unlock toàn bộ 19 ending của Matsurika no Kei -kEi- Tenmeiin Iden. Bảng lựa chọn theo từng route, text lựa chọn lấy nguyên văn từ bảng dịch của game.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matsurika no Kei -kEi- Tenmeiin Iden Walkthrough">
+<meta property="og:description" content="Chọn gì để unlock toàn bộ 19 ending, theo từng route. Text lựa chọn lấy từ bản Việt hoá Matsurika-VI.">
+<meta property="og:url" content="https://foxiary.github.io/Matsurika-VI/">
+<meta name="theme-color" content="#12122b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312122b'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e6c46f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#12122b;
+  --bg2:#191938;
+  --panel:#1d1d40;
+  --panel2:#232349;
+  --line:rgba(244,241,230,.13);
+  --ink:#f4f1e6;
+  --muted:#a8a4c2;
+  --faint:#807c9e;
+  --gold:#e6c46f;
+  --teal:#59d6c6;
+  --xuan:#c9d96a;
+  --minh:#59d6c6;
+  --vu:#e08585;
+  --nav-h:56px;
+  --side-w:220px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1100px 500px at 80% -100px, rgba(90,70,160,.28), transparent 60%),
+    radial-gradient(900px 420px at 10% 0, rgba(40,90,120,.20), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16px;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+/* ---- fireflies ---- */
+.fireflies{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fireflies span{
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#ffe9a8 0%,rgba(230,196,111,.55) 45%,transparent 75%);
+  opacity:.5;animation:drift 16s ease-in-out infinite alternate, flicker 4.2s ease-in-out infinite;
+}
+.fireflies span:nth-child(2n){background:radial-gradient(circle,#c8fff4 0%,rgba(89,214,198,.5) 45%,transparent 75%)}
+.fireflies span:nth-child(1){left:8%;top:22%;animation-duration:19s,3.6s}
+.fireflies span:nth-child(2){left:22%;top:68%;animation-duration:23s,5.1s;animation-delay:-6s,-1s}
+.fireflies span:nth-child(3){left:37%;top:35%;animation-duration:17s,4.4s;animation-delay:-3s,-2s}
+.fireflies span:nth-child(4){left:55%;top:80%;animation-duration:26s,3.9s;animation-delay:-11s,-.5s}
+.fireflies span:nth-child(5){left:68%;top:18%;animation-duration:21s,5.6s;animation-delay:-8s,-3s}
+.fireflies span:nth-child(6){left:81%;top:55%;animation-duration:18s,4.1s;animation-delay:-4s,-1.7s}
+.fireflies span:nth-child(7){left:92%;top:30%;animation-duration:24s,4.9s;animation-delay:-13s,-2.4s}
+.fireflies span:nth-child(8){left:14%;top:88%;animation-duration:22s,3.4s;animation-delay:-9s,-.9s}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(46px,-64px)}}
+@keyframes flicker{0%,100%{opacity:.12}50%{opacity:.75}}
+
+/* ---- nav (sidebar desktop, top bar mobile) ---- */
+nav{
+  position:fixed;top:0;left:0;bottom:0;width:var(--side-w);z-index:50;
+  background:rgba(18,18,43,.94);backdrop-filter:blur(8px);
+  border-right:1px solid var(--line);overflow-y:auto;
+}
+.nav-in{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:24px 14px}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:8px 12px;border-radius:8px;white-space:nowrap;
+}
+nav a:hover{color:var(--ink);background:rgba(244,241,230,.06)}
+nav a.active{color:var(--gold);background:rgba(230,196,111,.12)}
+nav a.brand{
+  color:var(--gold);font-size:1.05rem;padding:4px 12px 14px;margin-bottom:8px;
+  border-bottom:1px solid var(--line);border-radius:0;
+}
+body{padding-left:var(--side-w)}
+section{scroll-margin-top:20px}
+@media (max-width:960px){
+  body{padding-left:0}
+  nav{
+    position:sticky;top:0;left:auto;bottom:auto;width:auto;height:var(--nav-h);
+    border-right:none;border-bottom:1px solid var(--line);overflow-y:visible;
+  }
+  .nav-in{
+    max-width:1060px;margin:0 auto;height:100%;flex-direction:row;align-items:center;
+    gap:2px;overflow-x:auto;padding:0 14px;scrollbar-width:none;
+  }
+  .nav-in::-webkit-scrollbar{display:none}
+  nav a{font-size:.86rem;padding:6px 11px;flex:0 0 auto}
+  nav a.brand{font-size:.95rem;padding:6px 11px;margin:0 6px 0 0;border-bottom:none;border-radius:8px}
+  section{scroll-margin-top:calc(var(--nav-h) + 14px)}
+}
+
+/* ---- header ---- */
+header{padding:64px 0 30px;text-align:center}
+header h1{font-size:clamp(1.45rem,3.6vw,2.15rem);font-weight:700;color:var(--gold);margin-top:0}
+header .game-title{font-size:.92rem;color:var(--faint);font-weight:500;letter-spacing:.04em;margin-top:6px}
+header .sub{color:var(--muted);margin-top:8px;font-size:.95rem}
+.howto{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.howto span{
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-size:.88rem;color:var(--ink);
+}
+.howto b{color:var(--gold)}
+
+/* ---- sections ---- */
+section{padding:38px 0 10px}
+h2{font-size:1.45rem;color:var(--gold);margin-bottom:6px;font-weight:700}
+.sec-intro{color:var(--muted);font-size:.95rem;margin-bottom:20px;max-width:760px}
+
+/* ---- flow (Bắt đầu) ---- */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:18px 0 8px}
+.flow-card{
+  flex:1 1 180px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;min-width:170px;
+}
+.flow-card .fc-name{font-weight:700;color:var(--ink)}
+.flow-card .fc-cond{font-size:.83rem;color:var(--muted);margin-top:4px}
+.flow-card.first{border-color:rgba(230,196,111,.45)}
+.flow-arrow{align-self:center;color:var(--gold);font-size:1.3rem;flex:0 0 auto}
+.order-line{margin:16px 0 6px;font-size:.95rem}
+.order-line b{color:var(--teal)}
+.tips{list-style:none;margin-top:14px;display:grid;gap:10px}
+.tips li{
+  background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:10px;padding:10px 14px;font-size:.92rem;color:var(--ink);
+}
+.tips li b{color:var(--gold)}
+.star-legend{color:var(--gold);font-weight:700}
+
+/* ---- entry cards ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:18px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+}
+.card h3{font-size:1.05rem;margin-bottom:2px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--gold)}
+.card .unlock{font-size:.83rem;color:var(--teal);margin-bottom:10px}
+.card.bad{border-color:rgba(224,133,133,.4)}
+.card.bad h3{color:var(--vu)}
+.chain{list-style:none;counter-reset:step}
+.chain li{
+  position:relative;padding:5px 0 5px 26px;font-size:.9rem;
+  border-left:1px dashed rgba(244,241,230,.18);margin-left:9px;
+}
+.chain li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:-10px;top:7px;width:19px;height:19px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+  font-size:.68rem;display:flex;align-items:center;justify-content:center;
+}
+.chain li:last-child{border-left-color:transparent}
+.chain li{display:flex;flex-direction:column;align-items:flex-start}
+.chain .gl{order:-1;color:var(--ink);font-weight:650;font-size:.95rem;display:block}
+.chain li.final .gl{color:var(--gold)}
+.chain li.final::before{background:rgba(230,196,111,.2);border-color:rgba(230,196,111,.5);color:var(--gold)}
+.card .save-note{font-size:.8rem;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.card .save-note b{color:var(--gold)}
+
+/* ---- route sections ---- */
+.route-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+.route-head h2{margin-bottom:0}
+.route-head .jp-name{color:var(--faint);font-size:1rem}
+.end-badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px}
+.ebadge{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;border-radius:12px;padding:6px 14px;font-size:.88rem;font-weight:700;border:1px solid}
+.ebadge.x{color:var(--xuan);border-color:rgba(201,217,106,.5);background:rgba(201,217,106,.09)}
+.ebadge.m{color:var(--minh);border-color:rgba(89,214,198,.5);background:rgba(89,214,198,.09)}
+.ebadge.v{color:var(--vu);border-color:rgba(224,133,133,.5);background:rgba(224,133,133,.09)}
+.rule{font-size:.92rem;color:var(--muted);margin-bottom:12px}
+.rule .rx{color:var(--xuan);font-weight:700}
+.rule .rm{color:var(--minh);font-weight:700}
+.rule .rv{color:var(--vu);font-weight:700}
+.luu-y{
+  background:rgba(230,196,111,.08);border:1px solid rgba(230,196,111,.35);border-radius:10px;
+  padding:9px 14px;font-size:.9rem;margin-bottom:14px;
+}
+.luu-y b{color:var(--gold)}
+
+/* ---- tables ---- */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(29,29,64,.6)}
+table{border-collapse:collapse;width:100%;min-width:780px}
+thead th{
+  text-align:left;padding:11px 14px;font-size:.86rem;border-bottom:1px solid var(--line);
+  background:var(--panel2);white-space:nowrap;
+}
+th.hx{color:var(--xuan)} th.hm{color:var(--minh)} th.hv{color:var(--vu)}
+td{padding:10px 14px;border-bottom:1px solid rgba(244,241,230,.07);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.choice{min-width:330px}
+.chap{display:block;font-size:.8rem;color:var(--muted);letter-spacing:0;margin-bottom:6px;font-weight:500}
+.opt{position:relative;padding-left:27px;margin:8px 0;line-height:1.5}
+.opt .key{
+  position:absolute;left:0;top:3px;
+  display:inline-flex;width:19px;height:19px;border-radius:5px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--muted);font-size:.7rem;font-weight:700;
+  align-items:center;justify-content:center;
+}
+.opt .gloss{color:var(--ink);font-weight:650;font-size:.98rem}
+.opt .star{color:var(--gold);margin-left:5px;font-size:.85rem}
+.opt .note{color:var(--faint);font-size:.78rem;margin-left:5px}
+td.pick{min-width:156px;font-size:.9rem}
+td.pick b{display:inline-block;font-size:.95rem;margin-right:6px}
+td.pick .pick-vi{font-weight:650}
+td.pick.px .pick-vi{color:var(--xuan)} td.pick.pm .pick-vi{color:var(--minh)} td.pick.pv .pick-vi{color:var(--vu)}
+td.pick.px b{color:var(--xuan)} td.pick.pm b{color:var(--minh)} td.pick.pv b{color:var(--vu)}
+td.pick.free{color:var(--faint);font-style:italic;font-size:.82rem}
+td.pick.none{color:var(--faint)}
+tr.save-row td{
+  background:rgba(230,196,111,.07);border-left:3px solid var(--gold);
+  font-size:.86rem;color:var(--ink);padding:8px 14px;
+}
+tr.save-row b{color:var(--gold)}
+.table-note{font-size:.8rem;color:var(--faint);margin-top:8px}
+
+/* ---- spoilers ---- */
+details{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  margin:16px 0 8px;padding:0;
+}
+summary{
+  cursor:pointer;padding:11px 16px;font-size:.9rem;color:var(--muted);font-weight:600;
+  list-style:none;
+}
+summary::before{content:"▸ ";color:var(--gold)}
+details[open] summary::before{content:"▾ "}
+summary:hover{color:var(--ink)}
+details .inner{padding:2px 18px 14px;font-size:.88rem;color:var(--muted)}
+details .inner p{margin:8px 0}
+details .inner b.x{color:var(--xuan)} details .inner b.m{color:var(--minh)} details .inner b.v{color:var(--vu)}
+details .inner .sub-vi{display:inline;font-size:.75rem;color:var(--faint);margin-left:4px}
+
+/* ---- checklist ---- */
+.ck-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;margin:16px 0 18px;
+}
+.ck-count{font-size:1.15rem;font-weight:700;color:var(--gold);white-space:nowrap}
+.ck-track{flex:1;min-width:160px;height:9px;border-radius:99px;background:rgba(244,241,230,.1);overflow:hidden}
+.ck-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .35s ease}
+.ck-reset{
+  background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;
+  padding:6px 14px;font-size:.82rem;cursor:pointer;font-family:inherit;
+}
+.ck-reset:hover{color:var(--vu);border-color:rgba(224,133,133,.5)}
+.ck-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.ck-group{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.ck-group h3{font-size:.98rem;color:var(--gold);margin-bottom:8px}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.9rem}
+label.ck input{accent-color:var(--gold);width:17px;height:17px;margin-top:3px;flex:0 0 auto;cursor:pointer}
+label.ck .t b{font-weight:700}
+label.ck .t b.x{color:var(--xuan)} label.ck .t b.m{color:var(--minh)} label.ck .t b.v{color:var(--vu)}
+label.ck .t small{display:block;color:var(--faint);font-size:.75rem;line-height:1.45}
+label.ck input:checked + .t{opacity:.55;text-decoration:line-through}
+label.ck input:checked + .t small{text-decoration:none}
+.extras-note{font-size:.85rem;color:var(--muted);margin-bottom:8px}
+.extras-count{color:var(--teal);font-weight:700}
+
+/* ---- footer ---- */
+footer{
+  margin-top:52px;padding:26px 0 40px;border-top:1px solid var(--line);
+  color:var(--faint);font-size:.8rem;text-align:center;
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  header{padding-top:44px}
+  .flow-arrow{display:none}
+  .flow-card{flex:1 1 100%}
+  td.choice{min-width:280px}
+}
+</style>
+</head>
+<body>
+
+<div class="fireflies" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<nav aria-label="Điều hướng">
+  <div class="nav-in">
+    <a class="brand" href="#top">Matsurika</a>
+    <a href="#bat-dau">Bắt đầu</a>
+    <a href="#vao-route">Vào route</a>
+    <a href="#ruwo">Ruwo</a>
+    <a href="#zebenera">Zebenera</a>
+    <a href="#thanh-lam">Thanh Lẫm</a>
+    <a href="#yen-lai">Yến Lai</a>
+    <a href="#karma">Karma</a>
+    <a href="#fey">Fey</a>
+    <a href="https://github.com/Foxiary/Matsurika-VI/releases" rel="noopener">Tải bản Việt hoá ↗</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header id="top">
+  <h1>Matsurika no Kei -kEi- Tenmeiin Iden Walkthrough</h1>
+</header>
+
+<!-- ================= BẮT ĐẦU ================= -->
+<section id="bat-dau">
+  <h2>Bắt đầu</h2>
+  <p class="sec-intro">Các route mở khoá dần theo tiến độ chơi:</p>
+
+  <div class="flow">
+    <div class="flow-card first">
+      <div class="fc-name">Ruwo · Thanh Lẫm · Zebenera</div>
+      <div class="fc-cond">Chơi tự do ngay từ đầu</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card">
+      <div class="fc-name">Karma (Nhị Giác Thú)</div>
+      <div class="fc-cond">Clear 1 route bất kỳ trong 3 route đầu</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card">
+      <div class="fc-name">Cửu Yến Lai</div>
+      <div class="fc-cond">Clear cả 3 route đầu</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-card">
+      <div class="fc-name">Fey</div>
+      <div class="fc-cond">Clear Yến Lai · route cuối</div>
+    </div>
+  </div>
+
+  <p class="order-line">Thứ tự khuyên dùng: <b>Ruwo → Zebenera → Hồ Thanh Lẫm → Cửu Yến Lai → Karma → Fey</b> (Karma mở sớm nhưng nên chơi muộn để tránh bị spoil).</p>
+
+  <ul class="tips">
+    <li>💾 <b>Save ở các điểm SAVE trong bảng</b> — rồi dùng <b>Sơ đồ nhánh</b> (flowchart) nhảy về điểm đã lưu để lấy ending khác, khỏi chơi lại từ đầu.</li>
+    <li><span class="star-legend">★</span> = lựa chọn tính điểm — số lựa chọn ★ quyết định ending. Không có thanh điểm nào trên màn hình, cứ theo bảng là đủ.</li>
+  </ul>
+</section>
+
+<!-- ================= VÀO ROUTE ================= -->
+<section id="vao-route">
+  <h2>Vào route</h2>
+  <p class="sec-intro">Chuỗi lựa chọn nhánh chung để vào từng route. Lựa chọn chữ vàng là lựa chọn chốt rẽ nhánh.</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3><a href="#ruwo">Ruwo</a></h3>
+      <div class="unlock">Chơi được ngay từ đầu</div>
+      <ol class="chain">
+        <li><span class="gl">Trả lại tiền và bản đồ</span></li>
+        <li><span class="gl">Cưỡi Phi Tấn Mã chạy trốn</span></li>
+        <li><span class="gl">Đến San Hô Trà Quán</span></li>
+        <li><span class="gl">Ngon quá...</span></li>
+        <li><span class="gl">Im lặng chờ anh nói tiếp</span></li>
+        <li class="final"><span class="gl">Bỏ chạy → vào route Ruwo</span></li>
+      </ol>
+      <div class="save-note">💾 <b>SAVE chung</b> trước lựa chọn <span>Lại xem thử tình hình / Đến San Hô Trà Quán</span> · 💾 <b>SAVE chung Ruwo–Zebenera</b> sau <span>Im lặng chờ anh nói tiếp</span> — hai route dùng chung đường, save một lần chơi cả hai.</div>
+    </div>
+
+    <div class="card">
+      <h3><a href="#zebenera">Zebenera</a></h3>
+      <div class="unlock">Chơi được ngay từ đầu</div>
+      <ol class="chain">
+        <li><span class="gl">Trả lại tiền và bản đồ</span></li>
+        <li><span class="gl">Cưỡi Phi Tấn Mã chạy trốn</span></li>
+        <li><span class="gl">Đến San Hô Trà Quán</span></li>
+        <li><span class="gl">Ngon quá...</span></li>
+        <li><span class="gl">Im lặng chờ anh nói tiếp</span></li>
+        <li class="final"><span class="gl">Chiến đấu → vào route Zebenera</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><a href="#thanh-lam">Hồ Thanh Lẫm</a></h3>
+      <div class="unlock">Chơi được ngay từ đầu</div>
+      <ol class="chain">
+        <li><span class="gl">Lại xem thử tình hình (Tiết 1 / Tiết 2 chọn gì cũng được)</span></li>
+        <li><span class="gl">Nắm lấy tay Thanh Lẫm</span></li>
+        <li><span class="gl">Khen ngợi chiếc hoa tai</span></li>
+        <li class="final"><span class="gl">Đi theo bọn họ (trước khi mở Yến Lai) — sau khi mở Yến Lai thì chọn Đến Hảo Lục Phòng</span></li>
+      </ol>
+      <div class="save-note">💾 <b>SAVE1</b> trước lựa chọn đích đến — chọn <span>Ở lại làng</span> từ save này để thu bad end chung.</div>
+    </div>
+
+    <div class="card">
+      <h3><a href="#yen-lai">Cửu Yến Lai</a></h3>
+      <div class="unlock">Mở khi clear cả 3 route đầu (Ruwo + Thanh Lẫm + Zebenera)</div>
+      <ol class="chain">
+        <li><span class="gl">Lại xem thử tình hình (Tiết 1 / Tiết 2 tự do)</span></li>
+        <li><span class="gl">Nói rằng mình không có gì cả</span></li>
+        <li><span class="gl">Gọi giật lại</span></li>
+        <li><span class="gl">Khen ngợi vật anh đang cầm trên tay</span></li>
+        <li><span class="gl">Tôi sẽ ăn!</span></li>
+        <li class="final"><span class="gl">Đến Ngự Tứ Phòng → vào route Yến Lai</span></li>
+      </ol>
+      <div class="save-note">💾 <b>SAVE Yến Lai</b> tại Tiết 3 nhánh <span>Lại xem thử tình hình</span> (ngay trước lựa chọn nắm tay / không cầm gì).</div>
+    </div>
+
+    <div class="card">
+      <h3><a href="#karma">Karma (Nhị Giác Thú)</a></h3>
+      <div class="unlock">Mở khi clear bất kỳ 1 trong 3 route đầu (chắc nhất: clear Xuân Tiền)</div>
+      <ol class="chain">
+        <li><span class="gl">Biết ơn nhận lấy (nếu Fey đã mở: chọn <span>Em buồn lắm</span> → <span>Con không xứng với anh ấy đâu</span>)</span></li>
+        <li><span class="gl">Đưa tay về phía quái thú</span></li>
+        <li><span class="gl">Đến San Hô Trà Quán</span></li>
+        <li><span class="gl">Nóng quá...</span></li>
+        <li class="final"><span class="gl">Đáp lại: Vâng → vào route Karma</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><a href="#fey">Fey</a></h3>
+      <div class="unlock">Mở khi clear Yến Lai · route chân tướng cuối cùng</div>
+      <ol class="chain">
+        <li><span class="gl">Biết ơn nhận lấy</span></li>
+        <li><span class="gl">Muốn phụ canh gác ngọn lửa</span></li>
+        <li><span class="gl">Con muốn gả đi lắm rồi</span></li>
+        <li><span class="gl">Cưỡi Phi Tấn Mã chạy trốn</span></li>
+        <li><span class="gl">Đến San Hô Trà Quán</span></li>
+        <li><span class="gl">Nóng quá...</span></li>
+        <li><span class="gl">Đáp lại: Vâng</span></li>
+        <li class="final"><span class="gl">Đầu hàng → vào route Fey (chỉ hiện sau khi mở Fey)</span></li>
+      </ol>
+    </div>
+
+    <div class="card bad">
+      <h3>Bad end chung — "Thiếu nữ làng Ma -tsu -ri -ka"</h3>
+      <div class="unlock">Thu tiện nhất trong lúc chơi route Thanh Lẫm</div>
+      <ol class="chain">
+        <li><span class="gl">Lại xem thử tình hình (nhánh Thanh Lẫm / Yến Lai)</span></li>
+        <li class="final"><span class="gl">Ở lại làng (Tiết 4) → BAD END "Thiếu nữ làng Ma -tsu -ri -ka"</span></li>
+      </ol>
+      <div class="save-note">💾 Load SAVE1 của Thanh Lẫm (Tiết 4) → chọn <span>Ở lại làng</span> là thu được, không cần chơi lại.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= RUWO ================= -->
+<section id="ruwo">
+  <div class="route-head"><h2>Ruwo</h2></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule"><span class="rx">Xuân Tiền</span> = đi hết 8★ (Tiết 8 chọn Xin lỗi → Không muốn) · <span class="rm">Minh Tiền</span> = 7★ (từ SAVE2: Nắm lấy tay → Cô đơn lắm) · <span class="rv">Vũ Tiền</span> = 5★ (từ SAVE1: Tân nương Bích Huyết là gì vậy? → Muốn ngủ trên ngọa sàng)</p>
+  <div class="luu-y"><b>Lưu ý:</b> ở Tiết 8 chọn theo cặp — Xuân: <span>Xin lỗi + Không muốn</span>, Minh: <span>Nắm lấy tay + Cô đơn lắm</span>. Đừng trộn lẫn hai cặp.</div>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 1 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Trả lại tiền và bản đồ</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Biết ơn nhận lấy</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Trả lại tiền và bản đồ</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Trả lại tiền và bản đồ</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Trả lại tiền và bản đồ</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 3 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Ngon quá...</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nóng quá...</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Ngon quá...</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Ngon quá...</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Ngon quá...</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Thận trọng mở lời</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Im lặng</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Thận trọng mở lời</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Thận trọng mở lời</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Thận trọng mở lời</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hỏi xem người vừa rồi là ai</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nhìn nét mặt của Ruwo</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Nhìn nét mặt của Ruwo</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Nhìn nét mặt của Ruwo</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Nhìn nét mặt của Ruwo</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Gật đầu</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Lắc đầu</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Lắc đầu</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Lắc đầu</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Lắc đầu</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · Tiết 6 — save tại đây (đã đủ ★ từ đầu) để rẽ được cả 3 ending.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Chẳng lẽ là em...</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Tân nương Bích Huyết là gì vậy?</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Chẳng lẽ là em...</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Chẳng lẽ là em...</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Tân nương Bích Huyết là gì vậy?</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Muốn ngủ trên ngọa sàng</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Ngủ trên ghế dài</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Ngủ trên ghế dài</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Ngủ trên ghế dài</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Muốn ngủ trên ngọa sàng</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 8 — ngã rẽ Xuân / Minh quyết ở đây.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Xin lỗi</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nắm lấy tay</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Xin lỗi</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Nắm lấy tay</span></td>
+        <td class="pick pv free" data-pick="free">chọn gì cũng được</td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Không muốn</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Cô đơn lắm</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Không muốn</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Cô đơn lắm</span></td>
+        <td class="pick pv free" data-pick="free">chọn gì cũng được</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">Tiết 9 không có lựa chọn — ending chạy theo chuỗi đã tích luỹ. Nhánh Vũ Tiền đi thẳng từ Tiết 7, hai lựa chọn Tiết 8 không ảnh hưởng.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Nếu được sống trên thế gian này, nguyện cùng người tự tại dạo bước”</span> Ruwo mất một bên Huỳnh Nhãn và bản thiết kế thuyền vào tay Quý Uyển, nhưng Naya thề cùng gánh tội lỗi và cầu anh sống. Hai người sống hạnh phúc giữa bạn bè, dù vĩnh viễn không thể trở lại Nuhera.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Giữa biển đêm không trăng, bơi lội trong màn tối mịt mù”</span> Ruwo suy sụp tinh thần, giữ Naya làm "tù nhân" phủ đầy châu báu — cô trở thành lý do duy nhất để anh sống.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Những con búp bê đáng yêu của chúng ta”</span> Ruwo quá sợ hãi, không dám cứu Naya ở buổi hiến tế. Cô sống sót như "búp bê yêu dấu" của kẻ khác và thầm thề sẽ trả thù nếu gặp lại anh.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= ZEBENERA ================= -->
+<section id="zebenera">
+  <div class="route-head"><h2>Zebenera</h2></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule">Đếm ★ từ Tiết 4: <span class="rx">Xuân Tiền</span> = cả 10★ · <span class="rm">Minh Tiền</span> = 8★ (7–8, từ SAVE2 chọn không★) · <span class="rv">Vũ Tiền</span> = ≤6★ (từ SAVE1 chọn hết không★)</p>
+  <div class="luu-y"><b>Lưu ý:</b> muốn đi Vũ Tiền sớm hơn, ở Tiết 6 chọn <span>Muốn nghe chuyện về mẹ</span> thay vì <span>Muốn nghe chuyện về cha</span> rồi tiếp tục chọn không★ — cũng ra Vũ Tiền.</div>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 4 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Đáp lại: Vâng</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Im lặng chờ anh nói tiếp</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Im lặng chờ anh nói tiếp</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Im lặng chờ anh nói tiếp</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Im lặng chờ anh nói tiếp</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 4 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Chiến đấu → vào route Zebenera</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Bỏ chạy (→ Ruwo)</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Chiến đấu → vào route Zebenera</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Chiến đấu → vào route Zebenera</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Chiến đấu → vào route Zebenera</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Cảm ơn</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Hỏi han</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Hỏi han</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Hỏi han</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Hỏi han</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Trả lời</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Im lặng không đáp</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Im lặng không đáp</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Im lặng không đáp</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Im lặng không đáp</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Ngon lắm ạ</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Hương vị lần đầu được nếm</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Ngon lắm ạ</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Ngon lắm ạ</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Ngon lắm ạ</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Muốn nghe chuyện về mẹ</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Muốn nghe chuyện về cha</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Muốn nghe chuyện về cha</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Muốn nghe chuyện về cha</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Muốn nghe chuyện về cha</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · Tiết 6 — save sau lựa chọn cha/mẹ, trước lựa chọn chiếc lược.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Nhận lấy chiếc lược</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Từ chối</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Nhận lấy chiếc lược</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Nhận lấy chiếc lược</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Từ chối</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Cưỡi ngựa cho mọi người xem</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói mình sẽ không làm vướng chân</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Cưỡi ngựa cho mọi người xem</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Cưỡi ngựa cho mọi người xem</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Nói mình sẽ không làm vướng chân</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 7 — trên đường Xuân, save để rẽ Minh Tiền.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hỏi xem có mang thai chưa</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Hỏi xem có phải bệnh truyền nhiễm không</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Hỏi xem có mang thai chưa</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Hỏi xem có phải bệnh truyền nhiễm không</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Hỏi xem có phải bệnh truyền nhiễm không</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Giải thích cách làm</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói lần tới sẽ nấu</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Giải thích cách làm</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Nói lần tới sẽ nấu</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Nói lần tới sẽ nấu</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">Tiết 8 · Tiết 9 không có lựa chọn — việc định ending hoàn tất từ cuối Tiết 7.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Dưới ánh bình minh đợi người quay bước”</span> Zebenera lao đi cứu Naya bị ác ma bắt cóc; ác ma bị đánh bại, hai người tiếp tục sống cùng bầy sói.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Con đường dẫn lối từ nhành ghép”</span> Cả Tộc Bạch Lang rời núi tuyết tới ốc đảo sa mạc, dựng nên thị trấn thương cảng; Naya kề vai anh với tư cách vợ tộc trưởng — và tái ngộ Ruwo.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Tộc nhân Bạch Lang cuối cùng”</span> Ác ma Cùng Kỳ khoét Huỳnh Nhãn rồi giết Naya. Zebenera ở lại núi tuyết, dần hoá thành sói trắng, mãi mãi tìm cô — "người cuối cùng của Tộc Bạch Lang".</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= HỒ THANH LẪM ================= -->
+<section id="thanh-lam">
+  <div class="route-head"><h2>Hồ Thanh Lẫm</h2></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule"><span class="rx">Xuân Tiền</span> = ≥7★ (bảng dùng cả 9★) · <span class="rm">Minh Tiền</span> = đúng 6★ · <span class="rv">Vũ Tiền</span> = ≤5★</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 3 · nhánh chung (nhánh Lại xem thử tình hình)</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Nắm lấy tay Thanh Lẫm</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói rằng mình không có gì cả (→ nhánh Yến Lai)</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Nắm lấy tay Thanh Lẫm</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Nắm lấy tay Thanh Lẫm</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Nắm lấy tay Thanh Lẫm</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 4 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Khen ngợi vật anh đang cầm trên tay</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Khen ngợi chiếc hoa tai</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Khen ngợi chiếc hoa tai</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Khen ngợi chiếc hoa tai</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Khen ngợi chiếc hoa tai</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 4 · nhánh chung — chốt vào route</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Đến Hảo Lục Phòng → vào route Thanh Lẫm (trước khi mở Yến Lai: chọn Đi theo bọn họ)</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Ở lại làng</span><span class="note">→ BAD END chung "Thiếu nữ làng Ma -tsu -ri -ka"</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Đến Hảo Lục Phòng → vào route Thanh Lẫm (trước khi mở Yến Lai: chọn Đi theo bọn họ)</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Đến Hảo Lục Phòng → vào route Thanh Lẫm (trước khi mở Yến Lai: chọn Đi theo bọn họ)</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Đến Hảo Lục Phòng → vào route Thanh Lẫm (trước khi mở Yến Lai: chọn Đi theo bọn họ)</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · Tiết 4 — save ngay trước lựa chọn đích đến ở trên; sau này load lại chọn <span>Ở lại làng</span> để thu bad end chung.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Mạnh đến mức đánh bại được Tứ Hung sao?</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Có mang dòng máu Ứng Long không?</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Có mang dòng máu Ứng Long không?</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Có mang dòng máu Ứng Long không?</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Có mang dòng máu Ứng Long không?</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Đánh trống lảng</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Thành thật nói ra</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Thành thật nói ra</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Thành thật nói ra</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Thành thật nói ra</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Làm tròn bổn phận người vợ</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nhớ về làng Matsurika</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Làm tròn bổn phận người vợ</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Làm tròn bổn phận người vợ</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Làm tròn bổn phận người vợ</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 7 — save trước lựa chọn dưới đây; từ save này rẽ được Minh / Vũ.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Nắm lấy tay</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Gọi giữ lại</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Nắm lấy tay</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Gọi giữ lại</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Gọi giữ lại</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hỏi lũ chim nhỏ xem sao</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Hỏi con rắn xem sao</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Hỏi con rắn xem sao</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Hỏi lũ chim nhỏ xem sao</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Hỏi lũ chim nhỏ xem sao</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Nói ra sự thật</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Xin được gặp Thanh Lẫm</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Nói ra sự thật</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Xin được gặp Thanh Lẫm</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Xin được gặp Thanh Lẫm</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE3</b> · Tiết 9 — save trước lựa chọn cuối; Minh → Vũ chỉ khác nhau ở đây.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 9</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Bảo vệ Hương Châu Uyên</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Cùng đi với anh ấy</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Cùng đi với anh ấy</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Cùng đi với anh ấy</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Bảo vệ Hương Châu Uyên</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">Không có game over giữa route — mọi tổ hợp trong Tiết 5–Tiết 9 đều dẫn tới một trong 3 ending.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Trong ánh bình minh”</span> Thanh Lẫm solo quyết đấu thắng Yến Lai, tha mạng anh và lưu đày Cửu gia để chấm dứt chiến tranh; anh lên ngôi, cùng Naya trị quốc.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Giọt sương vương ướt mái tóc này, ngón út khẽ đặt lên trái ngọt”</span> Không chặn được chiến tranh, đất nước suy vong; hai người rút về Hương Châu Uyên, Naya ăn quả tiên để thôi làm người, sống vĩnh viễn bên Thanh Lẫm.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Con rồng dịu dàng hơn bất kỳ ai”</span> Thanh Lẫm tự hoá Thanh Long, biến mình thành kẻ thù chung để hai nhà hợp lực chấm dứt chiến tranh; Yến Lai ra đòn kết liễu và chỉ nhận ra con rồng là anh sau khi đâm.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= CỬU YẾN LAI ================= -->
+<section id="yen-lai">
+  <div class="route-head"><h2>Cửu Yến Lai</h2></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule"><span class="rx">Xuân Tiền</span> = cả 9★ · <span class="rm">Minh Tiền</span> = 6–8★ (bảng dùng chuỗi 7★) · <span class="rv">Vũ Tiền</span> = ≤5★</p>
+  <div class="luu-y"><b>Lưu ý:</b> Minh Tiền có chuỗi thứ 2 cũng hợp lệ (6★): từ SAVE1 chọn <span>Đưa cơm cuộn → Không có gì bất mãn → Lắc đầu → Đề nghị trị thương cho anh ấy</span>. Chỉ cần 1 trong 2.</div>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 3 · nhánh chung (nhánh Lại xem thử tình hình) 💾 SAVE Yến Lai tại đây</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Gọi giật lại</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Không thể gọi giật lại</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Gọi giật lại</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Gọi giật lại</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Gọi giật lại</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 4 · nhánh chung</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Tôi sẽ ăn!</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Tôi cũng muốn ăn nhưng...</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Tôi sẽ ăn!</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Tôi sẽ ăn!</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Tôi sẽ ăn!</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Nhớ tới chú Agedo</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nhớ tới Phi Tấn Mã</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Nhớ tới chú Agedo</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Nhớ tới chú Agedo</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Nhớ tới chú Agedo</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hồ Vân Diệu</span><span class="note">(một tên người)</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Không nhớ nổi</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Không nhớ nổi</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Không nhớ nổi</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Không nhớ nổi</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Tiếp tục làm Tiên Nguyệt</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Chấp nhận trở thành hạ nam</span><span class="note">(cải nam trang hầu Yến Lai)</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Chấp nhận trở thành hạ nam</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Chấp nhận trở thành hạ nam</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Chấp nhận trở thành hạ nam</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · Tiết 6 — save ngay sau lựa chọn trên; từ đây rẽ được cả Minh (chuỗi 2) lẫn Vũ.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Đưa bánh nướng</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Đưa cơm cuộn</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Đưa bánh nướng</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Đưa bánh nướng</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Đưa cơm cuộn</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Không có gì bất mãn</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Có một nguyện vọng</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Có một nguyện vọng</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Có một nguyện vọng</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Không có gì bất mãn</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 7 — trên đường Xuân, save để rẽ Minh Tiền.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Lắc đầu</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Gật đầu</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Gật đầu</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Lắc đầu</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Lắc đầu</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Đề nghị trị thương cho anh ấy</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Lấy dụng cụ trị thương ra</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Đề nghị trị thương cho anh ấy</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Lấy dụng cụ trị thương ra</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Lấy dụng cụ trị thương ra</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">Tiết 9 không có lựa chọn. Route Yến Lai không có tập phụ mở rộng sau khi clear.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Nắm chặt tay, khép đôi mi, cùng dệt giấc mộng tuyết nguyệt hoa”</span> Lời thổ lộ của Naya làm tan trái tim cố chấp của Yến Lai; điệu vũ bịt mắt đồng nhịp đánh thức Huỳnh Thanh, đất nước được phục hồi, Yến Lai lên ngôi vì thái bình của dân.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Những cánh chim yến mang mùa hè tới”</span> Trước trận quyết đấu với Yến Tuý, hai người bỏ trốn khỏi phủ; Yến Lai từ bỏ tên họ và Cửu gia, nhiều năm sau làm thầy dạy ở tư thục làng quê — happy end ngoài nước.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Nghiệp hỏa không thể đền bù”</span> Yến Lai trở thành người giữ Huỳnh Nhãn "Trảo"; điệu vũ nghi lễ thất bại, anh sống như một "nữ vương" đẹp đẽ nhưng tuyệt đối cô độc.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= KARMA ================= -->
+<section id="karma">
+  <div class="route-head"><h2>Karma</h2><span class="jp-name">Nhị Giác Thú · route ẩn</span></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule">Theo cột là đủ: <span class="rx">Xuân Tiền</span> = nhánh "cao" ở Tiết 6 + <span>Há miệng ra</span> · <span class="rm">Minh Tiền</span> = nhánh "thấp" nhưng Tiết 7 chọn <span>Há miệng ra</span> · <span class="rv">Vũ Tiền</span> = nhánh "thấp" + <span>Đưa tay ra</span>. Một 💾SAVE1 đầu Tiết 6 thu được cả 3 ending.</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Giữ chặt thắt lưng lại</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói rằng không thể đi</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Nói rằng không thể đi</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Nói rằng không thể đi</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Nói rằng không thể đi</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Vì tôi là Ngọc Giám Sư</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Vì đó là nơi tôi lớn lên</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Vì tôi là Ngọc Giám Sư</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Vì tôi là Ngọc Giám Sư</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Vì tôi là Ngọc Giám Sư</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Vui mừng</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Hoài niệm</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Vui mừng</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Vui mừng</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Vui mừng</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Cậu đã làm gì thế?</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Cậu đã đi đâu thế?</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Cậu đã đi đâu thế?</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Cậu đã đi đâu thế?</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Cậu đã đi đâu thế?</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hết đau rồi</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Vẫn còn đau</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Hết đau rồi</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Hết đau rồi</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Hết đau rồi</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · đầu Tiết 6 — save sau khi chọn đủ 5 lựa chọn của Tiết 5; một save này rẽ được cả 3 ending.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Mũ trùm che sừng</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Túi nhỏ đựng thuốc</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Mũ trùm che sừng</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Túi nhỏ đựng thuốc</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Túi nhỏ đựng thuốc</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Lay mạnh vai</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Gọi thật to</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Lay mạnh vai</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Gọi thật to</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Gọi thật to</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Rút ra</span><span class="note">(mũi tên)</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Dứt khoát rút mạnh một hơi</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Dứt khoát rút mạnh một hơi</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Rút ra</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Rút ra</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 7 — save trên nhánh thấp; Minh / Vũ chỉ khác nhau ở lựa chọn dưới.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 7</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Há miệng ra</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Đưa tay ra</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Há miệng ra</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Há miệng ra</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Đưa tay ra</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">Tiết 8 · Tiết 9 không có lựa chọn.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Giai điệu của làn gió xa”</span> Karma lấy lại hình dạng người, nhưng để giải phóng Huỳnh Thanh và chặn chiến tranh, cả hai hiến dâng hình dạng ấy — nửa năm sau sống như đôi thú trắng trong rừng, được thờ làm thần bảo hộ.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Xuân về lại cắn móng tay”</span> Lệ Khung được giải thoát khỏi lời nguyền 999 năm; không tìm được cách trả Huỳnh Nhãn, đôi trẻ chọn sống lặng lẽ bên nhau nơi rìa văn minh — Karma vẫn là thú, nhưng hai người hạnh phúc.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Chẳng thể nào quên. Giấc mộng êm đềm thuở nào từng thấy”</span> Bị Lệ Khung điều khiển hoàn toàn, Karma giết Naya; ký ức bị xoá, anh ngủ triền miên ôm thi hài cô, chỉ còn lờ mờ nhớ từng có một người rất quý giá.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= FEY ================= -->
+<section id="fey">
+  <div class="route-head"><h2>Fey</h2><span class="jp-name">route chân tướng cuối cùng (nửa sau là Fuen)</span></div>
+  <div class="end-badges">
+    <span class="ebadge x">Xuân Tiền Chung Tiết · best</span>
+    <span class="ebadge m">Minh Tiền Chung Tiết · normal</span>
+    <span class="ebadge v">Vũ Tiền Chung Tiết · bad</span>
+  </div>
+  <p class="rule"><span class="rx">Xuân Tiền</span> = cả 9★ + đọc hết text Tiết 6 · <span class="rm">Minh Tiền</span> = từ SAVE2 chọn không★ đến cuối · <span class="rv">Vũ Tiền</span> = từ SAVE1 chọn <span>Nói rằng không thể bỏ mặc làng</span></p>
+  <div class="luu-y"><b>Lưu ý:</b> muốn ra Xuân Tiền, phải <b>đọc trọn vẹn text Tiết 6</b> (điều kiện: đọc đủ phần chưa đọc của Tiết 6) — đừng skip cưỡng chế phần chưa đọc.</div>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr>
+      <th>Lựa chọn (theo thứ tự)</th>
+      <th class="hx">Xuân Tiền</th>
+      <th class="hm">Minh Tiền</th>
+      <th class="hv">Vũ Tiền</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 2 · nhánh chung (chỉ hiện sau khi mở Fey)</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Em buồn lắm</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Muốn phụ canh gác ngọn lửa</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+        </td>
+        <td class="pick px" data-pick="B"><b>B</b><span class="pick-vi">Muốn phụ canh gác ngọn lửa</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Muốn phụ canh gác ngọn lửa</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Muốn phụ canh gác ngọn lửa</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 2 · nhánh chung (chỉ hiện sau khi mở Fey)</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Con muốn gả đi lắm rồi</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Con không xứng với anh ấy đâu</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Con muốn gả đi lắm rồi</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Con muốn gả đi lắm rồi</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Con muốn gả đi lắm rồi</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Hỏi xem vì sao</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói rằng không sao</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Hỏi xem vì sao</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Hỏi xem vì sao</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Hỏi xem vì sao</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 5</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Muốn anh bỏ trốn</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Muốn anh tìm cách khác</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Muốn anh bỏ trốn</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Muốn anh bỏ trốn</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Muốn anh bỏ trốn</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE1</b> · Tiết 6 — save trước lựa chọn dưới đây; Vũ Tiền rẽ từ đây.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Thấy căng thẳng</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Quyết tâm thực hiện</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Thấy căng thẳng</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Thấy căng thẳng</span></td>
+        <td class="pick pv" data-pick="A"><b>A</b><span class="pick-vi">Thấy căng thẳng</span></td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Chờ nghe anh nói tiếp</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Nói rằng không thể bỏ mặc làng</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Chờ nghe anh nói tiếp</span></td>
+        <td class="pick pm" data-pick="A"><b>A</b><span class="pick-vi">Chờ nghe anh nói tiếp</span></td>
+        <td class="pick pv" data-pick="B"><b>B</b><span class="pick-vi">Nói rằng không thể bỏ mặc làng</span></td>
+      </tr>
+      <tr class="save-row"><td colspan="4">💾 <b>SAVE2</b> · Tiết 6 — save ngay sau <span>Chờ nghe anh nói tiếp</span> (trên đường đủ ★); Minh Tiền rẽ từ đây.</td></tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 6</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Cô đơn</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Không thấy cô đơn</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Cô đơn</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Không thấy cô đơn</span></td>
+        <td class="pick pv none" data-pick="none">—</td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Lòng đau nhói</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Bối rối</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Lòng đau nhói</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Bối rối</span></td>
+        <td class="pick pv none" data-pick="none">—</td>
+      </tr>
+      <tr>
+        <td class="choice"><span class="chap">Tiết 8</span>
+          <div class="opt"><span class="key">A</span><span class="gloss">Anh ấy là Fey</span><span class="star" title="Lựa chọn tính điểm">★</span></div>
+          <div class="opt"><span class="key">B</span><span class="gloss">Anh ấy không phải là Fey...</span></div>
+        </td>
+        <td class="pick px" data-pick="A"><b>A</b><span class="pick-vi">Anh ấy là Fey</span></td>
+        <td class="pick pm" data-pick="B"><b>B</b><span class="pick-vi">Anh ấy không phải là Fey...</span></td>
+        <td class="pick pv none" data-pick="none">—</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="table-note">— = nhánh Vũ Tiền kết thúc chuỗi lựa chọn sau <span>Nói rằng không thể bỏ mặc làng</span>, cứ đọc tiếp tới ending. Tiết 7 (hồi tưởng) và Tiết 9 không có lựa chọn. Route Fey không có tập phụ mở rộng.</p>
+
+  <details class="spoiler">
+    <summary>Nội dung ending (spoiler)</summary>
+    <div class="inner">
+      <p><b class="x">Xuân Tiền</b> <span class="sub-vi">“Nếu phải đánh mất người, ta thà chẳng là chính ta nữa”</span> Để cứu Naya khỏi Huỳnh Thanh, Fuen xoá bỏ "Khổng Tước" — cùng toàn bộ ký ức của chính mình — khỏi cô; cô tỉnh dậy gọi anh là "Fey", và anh chọn sống như Fey bên cô.</p>
+      <p><b class="m">Minh Tiền</b> <span class="sub-vi">“Bi ai, phẫn uất cùng lệ sầu. Dùng đôi tay này che lấp đi tất thảy”</span> Fey chết khi cứu Naya, Fuen hồi sinh trong thân xác anh; hai người đoạt lại ngai vàng với danh nghĩa Fuen &amp; Khổng Tước, sống vĩnh hằng nhờ tiên đan trong khi bản ngã "Naya" dần mai một.</p>
+      <p><b class="v">Vũ Tiền</b> <span class="sub-vi">“Giấc mộng vội vã, lao về chốn tận cùng”</span> Cuộc chạy trốn khỏi làng thất bại; Fuen tha mạng Fey với điều kiện Naya trở thành "của hắn" sau khi sinh con; Fey chết sau khi nhìn thấy đứa con của họ.</p>
+    </div>
+  </details>
+</section>
+
+<footer>
+  Tổng hợp từ các nguồn hướng dẫn đã đối chiếu chéo · text lựa chọn, phụ đề ending và nhãn tiết lấy nguyên văn từ bảng dịch của game · thuộc dự án <a href="https://github.com/Foxiary/Matsurika-VI" rel="noopener" style="color:inherit">Matsurika-VI</a>.
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  "use strict";
+  /* scroll-spy */
+  var links=Array.prototype.slice.call(document.querySelectorAll("nav a[href^='#']"));
+  var map=links.map(function(a){
+    var id=a.getAttribute("href").slice(1);
+    return {a:a,el:document.getElementById(id)};
+  }).filter(function(x){return x.el});
+  var ticking=false;
+  function spy(){
+    ticking=false;
+    var y=window.scrollY+90, cur=null;
+    for(var i=0;i<map.length;i++){
+      if(map[i].el.offsetTop<=y)cur=map[i];
+    }
+    if(window.innerHeight+window.scrollY>=document.body.offsetHeight-4)cur=map[map.length-1];
+    links.forEach(function(a){a.classList.remove("active")});
+    if(cur)cur.a.classList.add("active");
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(spy)}
+  },{passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>

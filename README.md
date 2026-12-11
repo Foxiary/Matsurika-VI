@@ -21,3 +21,7 @@ Gói chỉ chứa các file game đã được bản dịch sửa (`exefs/main` 
 **Atmosphere:** chép `exefs` và `romfs` vào `sd:/atmosphere/contents/0100EA001A626000/`, không có tầng `Matsurika-VI`.
 
 Chi tiết nằm trong `CAI-DAT.txt`.
+
+## Walkthrough
+
+[Hướng dẫn chọn gì để unlock cả 19 ending](https://foxiary.github.io/Matsurika-VI/) (có điểm SAVE và bảng lựa chọn theo từng route, text lấy từ bản Việt hoá). Mã nguồn trang nằm trong `docs/`.
