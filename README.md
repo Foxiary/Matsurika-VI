@@ -16,9 +16,11 @@ Gói chỉ chứa các file game đã được bản dịch sửa (`exefs/main` 
 
 ## Cài đặt nhanh
 
-**Ryujinx:** chép thư mục `Matsurika-VI` trong zip vào `mods/contents/0100ea001a626000/`. Phải có đủ cả `exefs` lẫn `romfs`.
+Giải nén sẽ có thư mục `0100EA001A626000` (ID của game). Chép nguyên cả thư mục đó, không cần mở ra hay đổi tên.
 
-**Atmosphere:** chép `exefs` và `romfs` vào `sd:/atmosphere/contents/0100EA001A626000/`, không có tầng `Matsurika-VI`.
+**Ryujinx:** chuột phải vào game, chọn Open Mods Directory, xoá thư mục `Matsurika-VI` của bản cũ nếu có, rồi chép `0100EA001A626000` vào đó. Phải có đủ cả `exefs` lẫn `romfs`.
+
+**Atmosphere:** chép `0100EA001A626000` vào `sd:/atmosphere/contents/`, chọn gộp và ghi đè.
 
 Chi tiết nằm trong `CAI-DAT.txt`.
 
